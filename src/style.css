@@ -1,0 +1,228 @@
+:root {
+    --bg-color: #ffffff;
+    --text-color: #111111;
+    --border-color: #e0e0e0;
+    --button-bg: #f2f2f2;
+    --button-hover-bg: #e0e0e0;
+    --container-width-desktop: 1200px;
+    --container-width-tablet: 992px;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    padding-bottom: 80px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    padding: 0 15px;
+    margin: 0 auto;
+}
+
+.header {
+    border-bottom: 1px solid var(--border-color);
+    padding: 10px 0;
+}
+
+.header__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.header__logo {
+    font-size: 24px;
+    text-decoration: none;
+}
+
+.header__search {
+    flex-grow: 1;
+}
+
+.header__search input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.header__nav {
+    display: none; 
+    align-items: center;
+    gap: 15px;
+}
+
+.header__nav-link {
+    font-size: 24px;
+    text-decoration: none;
+}
+
+.main {
+    padding: 20px 0;
+}
+
+.products-section {
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 15px;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-color);
+}
+
+.product-card__image-container {
+    position: relative;
+}
+
+.product-card__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.product-card__favorite {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.product-card__info {
+    padding: 10px;
+}
+
+.product-card__price {
+    margin: 0 0 5px 0;
+    font-weight: bold;
+}
+
+.product-card__price del {
+    font-weight: normal;
+    color: #888;
+    margin-left: 5px;
+}
+
+.product-card__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.product-card__button {
+    margin: 10px;
+    padding: 12px;
+    background-color: var(--button-bg);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.product-card__button:hover {
+    background-color: var(--button-hover-bg);
+}
+
+.product-card__button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.footer-desktop {
+    display: none; 
+    border-top: 1px solid var(--border-color);
+    padding: 20px 0;
+    font-size: 14px;
+    color: #555;
+}
+.footer-desktop .container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-mobile {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--bg-color);
+    border-top: 1px solid var(--border-color);
+    padding: 10px 0;
+    z-index: 1000;
+}
+
+.footer-mobile__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 12px;
+}
+.footer-mobile__link span:first-child {
+    font-size: 24px;
+}
+
+@media (min-width: 768px) {
+    body {
+        padding-bottom: 0; 
+    }
+    
+    .container {
+        max-width: var(--container-width-tablet);
+    }
+
+    .header__nav {
+        display: flex;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(3, 1fr); 
+    }
+
+    .footer-desktop {
+        display: block;
+    }
+
+    .footer-mobile {
+        display: none; 
+    }
+}
+
+@media (min-width: 1200px) {
+    .container {
+        max-width: var(--container-width-desktop);
+    }
+    .products-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 20px;
+    }
+}
