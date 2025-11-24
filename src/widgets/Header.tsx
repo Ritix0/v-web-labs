@@ -1,23 +1,22 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useCartStore } from '../store/cartStore';
-import { hoodies, shorts } from '../entities/products';
+import { useStore } from '../store';
 import { SearchResultItem } from './SearchResultItem';
 
 export const Header = () => {
-  const { items, favorites, searchTerm, setSearchTerm } = useCartStore();
-  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const items = useStore((state) => state.items);
+  const favorites = useStore((state) => state.favorites);
+  const searchTerm = useStore((state) => state.searchTerm);
+  const setSearchTerm = useStore((state) => state.setSearchTerm);
+  const allProducts = useStore((state) => state.products);
 
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
   const cartItemCount = items.reduce((acc, item) => acc + item.quantity, 0);
 
-  const allProducts = useMemo(() => [...hoodies, ...shorts], []);
-
-  const searchResults = useMemo(() => {
-    if (!searchTerm) return [];
-    return allProducts
+  const searchResults =
+    !searchTerm ? [] : allProducts
       .filter((p) => p.name.toLowerCase().includes(searchTerm.toLowerCase()))
       .slice(0, 5);
-  }, [searchTerm, allProducts]);
 
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(event.target.value);

@@ -1,15 +1,15 @@
 import { useMemo } from 'react';
-import { useCartStore } from '../store/cartStore';
+import { useStore } from '../store';
 
 export const CartSummary = () => {
-  const { items } = useCartStore();
+  const items = useStore((state) => state.items);
 
   const { totalProducts, totalPrice, totalDiscount } = useMemo(() => {
     return items.reduce(
       (acc, item) => {
         const itemPrice = item.price * item.quantity;
         const itemOldPrice = (item.oldPrice ?? item.price) * item.quantity;
-        
+
         acc.totalPrice += itemPrice;
         acc.totalDiscount += itemOldPrice - itemPrice;
         acc.totalProducts += item.quantity;

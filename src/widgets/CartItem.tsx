@@ -1,13 +1,17 @@
 import React from 'react';
-import type { ICartItem } from '../store/cartStore';
-import { useCartStore } from '../store/cartStore';
+import { useStore, type ICartItem } from '../store';
 
 interface ICartItemProps {
   item: ICartItem;
 }
 
 export const CartItem: React.FC<ICartItemProps> = ({ item }) => {
-  const { increaseQuantity, decreaseQuantity, removeFromCart, toggleFavorite, favorites } = useCartStore();
+  const increaseQuantity = useStore((state) => state.increaseQuantity);
+  const decreaseQuantity = useStore((state) => state.decreaseQuantity);
+  const removeFromCart = useStore((state) => state.removeFromCart);
+  const toggleFavorite = useStore((state) => state.toggleFavorite);
+  const favorites = useStore((state) => state.favorites);
+
   const isFavorite = favorites.includes(item.id);
 
   return (
@@ -18,9 +22,7 @@ export const CartItem: React.FC<ICartItemProps> = ({ item }) => {
         <h3 className='font-semibold text-white'>{item.name}</h3>
         <p className='text-sm text-zinc-400'>
           {item.price} ₽
-          {item.oldPrice && (
-            <del className='ml-2 font-normal text-zinc-500'>{item.oldPrice} ₽</del>
-          )}
+          {item.oldPrice && <del className='ml-2 font-normal text-zinc-500'>{item.oldPrice} ₽</del>}
         </p>
       </div>
 
@@ -31,7 +33,10 @@ export const CartItem: React.FC<ICartItemProps> = ({ item }) => {
       </div>
 
       <div className='flex items-center gap-4'>
-        <button onClick={() => toggleFavorite(item.id)} className={`text-2xl ${isFavorite ? 'text-pink-500' : 'text-zinc-500'}`}>
+        <button
+          onClick={() => toggleFavorite(item.id)}
+          className={`text-2xl ${isFavorite ? 'text-pink-500' : 'text-zinc-500'}`}
+        >
           {isFavorite ? '❤️' : '♡'}
         </button>
         <button onClick={() => removeFromCart(item.id)} className='text-2xl text-zinc-500'>

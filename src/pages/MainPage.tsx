@@ -1,18 +1,16 @@
-import { useMemo } from 'react';
 import { ProductCard } from '../widgets/ProductCard';
-import { hoodies, shorts } from '../entities/products';
-import { useCartStore } from '../store/cartStore';
+import { useStore } from '../store';
 
 export const MainPage = () => {
-  const { searchTerm } = useCartStore();
+  const searchTerm = useStore((state) => state.searchTerm);
+  const allProducts = useStore((state) => state.products);
 
-  const filteredHoodies = useMemo(() => {
-    return hoodies.filter((p) => p.name.toLowerCase().includes(searchTerm.toLowerCase()));
-  }, [searchTerm]);
+  const filteredProducts =
+    !searchTerm ? allProducts : allProducts.filter((p) => p.name.toLowerCase().includes(searchTerm.toLowerCase()));
 
-  const filteredShorts = useMemo(() => {
-    return shorts.filter((p) => p.name.toLowerCase().includes(searchTerm.toLowerCase()));
-  }, [searchTerm]);
+  
+  const filteredHoodies = filteredProducts.filter(p => p.name.toLowerCase().includes('худи'));
+  const filteredShorts = filteredProducts.filter(p => p.name.toLowerCase().includes('шорты'));
 
   return (
     <div className='p-4 md:p-8'>

@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 import { CartItem } from '../widgets/CartItem';
 import { CartSummary } from '../widgets/CartSummary';
-import { useCartStore } from '../store/cartStore';
+import { useStore } from '../store';
 
 export const CartPage = () => {
-  const { items } = useCartStore();
+  const items = useStore((state) => state.items);
 
   return (
     <div className='p-4 md:p-8'>

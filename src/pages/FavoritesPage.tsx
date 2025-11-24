@@ -1,13 +1,12 @@
 import { Link } from 'react-router-dom';
 import { ProductCard } from '../widgets/ProductCard';
-import { useCartStore } from '../store/cartStore';
-import { hoodies, shorts } from '../entities/products';
+import { useStore } from '../store';
 
 export const FavoritesPage = () => {
-  const { favorites } = useCartStore();
-  const allProducts = [...hoodies, ...shorts];
-  
-  const favoriteProducts = allProducts.filter(p => favorites.includes(p.id));
+  const favorites = useStore((state) => state.favorites);
+  const allProducts = useStore((state) => state.products);
+
+  const favoriteProducts = allProducts.filter((p) => favorites.includes(p.id));
 
   return (
     <div className='p-4 md:p-8'>

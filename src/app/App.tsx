@@ -4,6 +4,11 @@ import { MainPage } from '../pages/MainPage';
 import { CartPage } from '../pages/CartPage';
 import { FavoritesPage } from '../pages/FavoritesPage';
 
+import { StoreProvider } from '../store';
+import { hoodies, shorts } from '../entities/products';
+
+const allProducts = [...hoodies, ...shorts];
+
 const router = createBrowserRouter([
   {
     path: '/',
@@ -26,5 +31,9 @@ const router = createBrowserRouter([
 ]);
 
 export const App = () => {
-  return <RouterProvider router={router} />;
+  return (
+    <StoreProvider products={allProducts}>
+      <RouterProvider router={router} />
+    </StoreProvider>
+  );
 };

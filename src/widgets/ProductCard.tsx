@@ -1,13 +1,16 @@
 import React from 'react';
 import type { IProduct } from '../entities/products';
-import { useCartStore } from '../store/cartStore';
+import { useStore } from '../store';
 
 interface IProductCardProps {
   product: IProduct;
 }
 
 export const ProductCard: React.FC<IProductCardProps> = ({ product }) => {
-  const { addToCart, toggleFavorite, items, favorites } = useCartStore();
+  const addToCart = useStore((state) => state.addToCart);
+  const toggleFavorite = useStore((state) => state.toggleFavorite);
+  const items = useStore((state) => state.items);
+  const favorites = useStore((state) => state.favorites);
 
   const isInCart = items.some((item) => item.id === product.id);
   const isFavorite = favorites.includes(product.id);
